@@ -1,11 +1,11 @@
-Scenario: Baseline (turbo run build --force)
+Scenario: Baseline (1 file edited in packages/ui/src/index.ts + turbo run build test --force)
 Run: 2
-Duration (s): 5.713
+Duration (s): 6.149
 --- STDOUT ---
 
    • turbo 2.11.17
    • Packages in scope: @repo/admin, @repo/core, @repo/ui, @repo/utils, @repo/web
-   • Running build in 5 packages
+   • Running build, test in 5 packages
    • Remote caching disabled
 
 @repo/core:build: cache bypass, force executing 5bfd527a5777eeff
@@ -13,18 +13,18 @@ Duration (s): 5.713
 @repo/core:build: > @repo/core@1.0.0 build
 @repo/core:build: > tsc
 @repo/core:build: 
-@repo/ui:build: cache bypass, force executing c3b4f1f71048baf1
-@repo/utils:build: cache bypass, force executing 89fe2c6a813f1465
-@repo/ui:build: 
-@repo/ui:build: > @repo/ui@1.0.0 build
-@repo/ui:build: > tsc
-@repo/ui:build: 
+@repo/utils:build: cache bypass, force executing 047651f9842c4cec
+@repo/ui:build: cache bypass, force executing f87854b71c42bb6f
 @repo/utils:build: 
 @repo/utils:build: > @repo/utils@1.0.0 build
 @repo/utils:build: > tsc
 @repo/utils:build: 
-@repo/admin:build: cache bypass, force executing 21e7421c8fa52f5e
-@repo/web:build: cache bypass, force executing f94db41e32192ebf
+@repo/ui:build: 
+@repo/ui:build: > @repo/ui@1.0.0 build
+@repo/ui:build: > tsc
+@repo/ui:build: 
+@repo/admin:build: cache bypass, force executing 7200754c665bc46b
+@repo/web:build: cache bypass, force executing cb037988f394170b
 @repo/admin:build: 
 @repo/admin:build: > @repo/admin@1.0.0 build
 @repo/admin:build: > tsc
@@ -33,10 +33,40 @@ Duration (s): 5.713
 @repo/web:build: > @repo/web@1.0.0 build
 @repo/web:build: > tsc
 @repo/web:build: 
+@repo/admin:test: cache bypass, force executing f2b6bfed16675e82
+@repo/web:test: cache bypass, force executing 3dace75d8c0f029b
+@repo/admin:test: 
+@repo/admin:test: > @repo/admin@1.0.0 test
+@repo/admin:test: > node --test test.mjs
+@repo/admin:test: 
+@repo/web:test: 
+@repo/web:test: > @repo/web@1.0.0 test
+@repo/web:test: > node --test test.mjs
+@repo/web:test: 
+@repo/admin:test: ✔ admin checks @repo/utils (1.0012ms)
+@repo/admin:test: ✔ admin checks @repo/ui (implicit relative import) (0.199ms)
+@repo/web:test: ✔ web checks FEATURE_FLAG env (1.0217ms)
+@repo/web:test: ✔ web checks root config.json (0.4274ms)
+@repo/admin:test: ℹ tests 2
+@repo/admin:test: ℹ suites 0
+@repo/admin:test: ℹ pass 2
+@repo/admin:test: ℹ fail 0
+@repo/admin:test: ℹ cancelled 0
+@repo/admin:test: ℹ skipped 0
+@repo/admin:test: ℹ todo 0
+@repo/admin:test: ℹ duration_ms 185.1001
+@repo/web:test: ℹ tests 2
+@repo/web:test: ℹ suites 0
+@repo/web:test: ℹ pass 2
+@repo/web:test: ℹ fail 0
+@repo/web:test: ℹ cancelled 0
+@repo/web:test: ℹ skipped 0
+@repo/web:test: ℹ todo 0
+@repo/web:test: ℹ duration_ms 118.5099
 
- Tasks:    5 successful, 5 total
-Cached:    0 cached, 5 total
-  Time:    3.995s 
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    4.66s 
 
 
 --- STDERR ---
