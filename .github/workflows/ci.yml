@@ -1,0 +1,61 @@
+name: Real CI Benchmark (Baseline vs Affected)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # 1. BASELINE: Không dùng cache, chạy toàn bộ monorepo
+  ci-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - name: Measure Baseline (Build + Test All)
+        env:
+          FEATURE_FLAG: ${{ vars.FEATURE_FLAG || 'ok' }}
+        run: |
+          START=$(date +%s%3N)
+          npx turbo run build test --force
+          END=$(date +%s%3N)
+          echo "BASELINE_TIME_MS=$((END - START))"
+
+  # 2. CHANGE: Dùng cache + chỉ chạy phần thay đổi
+  ci-affected:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - name: Restore Turborepo Cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+      - name: Measure Affected (Cached + Filtered)
+        env:
+          FEATURE_FLAG: ${{ vars.FEATURE_FLAG || 'ok' }}
+        run: |
+          START=$(date +%s%3N)
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+            npx turbo run build test --filter="...[origin/${{ github.base_ref }}]"
+          else
+            npx turbo run build test
+          fi
+          END=$(date +%s%3N)
+          echo "AFFECTED_TIME_MS=$((END - START))"
