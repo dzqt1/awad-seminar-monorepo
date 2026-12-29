@@ -50,7 +50,7 @@ The following results are measured by changing `packages/ui/scr/index.ts`
 
 ### Key Findings
 
-* **Execution time:** When editing a non-root package (`apps/ui`), enabling Turborepo's build cache and affected filtering reduced median execution time from **6.276 s** (spread: **0.429 s**) to **4.593 s** (spread: **0.491 s**), a **26.8%%** reduction, with **3/5** workspaces served from cache. Conversely, editing the root package (`packages/core`) invalidated the entire dependency graph (**0/5** cached), yielding **[TBA] s**—slightly slower than the baseline due to hashing and cache-write overhead (the results of this run are in `test/core-change-measure` branch).
+* **Execution time:** When editing a non-root package (`apps/ui`), enabling Turborepo's build cache and affected filtering reduced median execution time from **6.276 s** (spread: **0.429 s**) to **4.593 s** (spread: **0.491 s**), a **26.8%%** reduction, with **3/5** workspaces served from cache (test task cache excluded). Conversely, editing the root package (`packages/core`) invalidated the entire dependency graph (**0/5** cached), yielding **6.474 s**—slightly slower than the baseline due to hashing and cache-write overhead (the results of this run are in `test/core-change-measure` branch).
 * **Seeded bugs that slipped through:** The uncached baseline caught all **3/3** seeded bugs (**0** slipped through). Under Turborepo's default configuration, **2/3** bugs slipped through (CI reported green):
   * **Bug 1 (Control — `@repo/utils`):** Caught, because `@repo/admin` explicitly declares `@repo/utils` in `package.json`.
   * **Bug 2 (Root `config.json`):** Slipped through, because `config.json` sits outside all workspaces and was omitted from `globalDependencies` in `turbo.json`.
