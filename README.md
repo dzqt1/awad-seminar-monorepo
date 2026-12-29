@@ -26,7 +26,12 @@
     - `@repo/core` → `@repo/utils` & `@repo/ui` → `@repo/web`
     - `@repo/core` → `@repo/utils` → `@repo/admin`
 
-4. Run measure
+4. Clean old result (if necessary)
+    ```bash
+    npm run clean --all
+    ```
+
+5. Run measure
     ```bash
     npm run measure
     ```
