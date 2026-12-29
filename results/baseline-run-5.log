@@ -1,0 +1,42 @@
+Scenario: Baseline (turbo run build --force)
+Run: 5
+Duration (s): 5.93
+--- STDOUT ---
+
+   • turbo 2.11.17
+   • Packages in scope: @repo/admin, @repo/core, @repo/ui, @repo/utils, @repo/web
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@repo/core:build: cache bypass, force executing 5bfd527a5777eeff
+@repo/core:build: 
+@repo/core:build: > @repo/core@1.0.0 build
+@repo/core:build: > tsc
+@repo/core:build: 
+@repo/utils:build: cache bypass, force executing 3e2f6ebb4a86c251
+@repo/ui:build: cache bypass, force executing 8c22e6bc9fdde265
+@repo/utils:build: 
+@repo/utils:build: > @repo/utils@1.0.0 build
+@repo/utils:build: > tsc
+@repo/utils:build: 
+@repo/ui:build: 
+@repo/ui:build: > @repo/ui@1.0.0 build
+@repo/ui:build: > tsc
+@repo/ui:build: 
+@repo/admin:build: cache bypass, force executing d24b29f83d337440
+@repo/web:build: cache bypass, force executing 643bc65ea6d6a9d3
+@repo/admin:build: 
+@repo/admin:build: > @repo/admin@1.0.0 build
+@repo/admin:build: > tsc
+@repo/admin:build: 
+@repo/web:build: 
+@repo/web:build: > @repo/web@1.0.0 build
+@repo/web:build: > tsc
+@repo/web:build: 
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    4.294s 
+
+
+--- STDERR ---
