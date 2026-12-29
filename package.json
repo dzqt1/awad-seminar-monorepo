@@ -1,0 +1,26 @@
+{
+  "name": "turborepo-demo",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "npm@11.6.1",
+  "description": "",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "seed": "node scripts/seed.mjs",
+    "build": "turbo run build",
+    "measure": "node scripts/measure.mjs",
+    "clean": "node scripts/clean.mjs",
+    "clean:all": "node scripts/clean.mjs --all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "turbo": "^2.11.17",
+    "typescript": "^5.7.3"
+  }
+}
