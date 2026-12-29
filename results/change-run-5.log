@@ -1,6 +1,6 @@
 Scenario: Change (1 file edited in packages/utils + turbo run build with cache)
 Run: 5
-Duration (s): 3.837
+Duration (s): 5.865
 --- STDOUT ---
 
    • turbo 2.11.17
@@ -8,35 +8,35 @@ Duration (s): 3.837
    • Running build in 5 packages
    • Remote caching disabled
 
-@repo/core:build: cache hit, replaying logs 5bfd527a5777eeff
+@repo/core:build: cache miss, executing 1bc37f99e75706f8
 @repo/core:build: 
 @repo/core:build: > @repo/core@1.0.0 build
 @repo/core:build: > tsc
 @repo/core:build: 
-@repo/ui:build: cache miss, executing a46867dfd0525a97
-@repo/utils:build: cache hit, replaying logs 89fe2c6a813f1465
-@repo/utils:build: 
-@repo/utils:build: > @repo/utils@1.0.0 build
-@repo/utils:build: > tsc
-@repo/utils:build: 
-@repo/admin:build: cache hit, replaying logs 21e7421c8fa52f5e
-@repo/admin:build: 
-@repo/admin:build: > @repo/admin@1.0.0 build
-@repo/admin:build: > tsc
-@repo/admin:build: 
+@repo/ui:build: cache miss, executing d39be7fcd7159408
+@repo/utils:build: cache miss, executing a208f05ea8eff5c1
 @repo/ui:build: 
 @repo/ui:build: > @repo/ui@1.0.0 build
 @repo/ui:build: > tsc
 @repo/ui:build: 
-@repo/web:build: cache miss, executing fc15b6addc24bb7a
+@repo/utils:build: 
+@repo/utils:build: > @repo/utils@1.0.0 build
+@repo/utils:build: > tsc
+@repo/utils:build: 
+@repo/admin:build: cache miss, executing e31c41ed0c98851a
+@repo/web:build: cache miss, executing 5fbfaa9e8940d571
+@repo/admin:build: 
+@repo/admin:build: > @repo/admin@1.0.0 build
+@repo/admin:build: > tsc
+@repo/admin:build: 
 @repo/web:build: 
 @repo/web:build: > @repo/web@1.0.0 build
 @repo/web:build: > tsc
 @repo/web:build: 
 
  Tasks:    5 successful, 5 total
-Cached:    3 cached, 5 total
-  Time:    2.26s 
+Cached:    0 cached, 5 total
+  Time:    4.147s 
 
 
 --- STDERR ---
