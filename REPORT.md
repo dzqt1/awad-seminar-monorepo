@@ -39,3 +39,5 @@ The following results are measured by changing `packages/ui/scr/index.ts`
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 14 | 19 | 5 |
 | Change | 14 | 12 | 17 | 5 |
+
+<!-- Comment to trigger CI -->
