@@ -1,30 +1,30 @@
-Scenario: Change (1 file edited in packages/utils + turbo run build with cache)
+Scenario: Change (1 file edited in packages/core/src/index.ts + turbo run build test with cache)
 Run: 1
-Duration (s): 5.664
+Duration (s): 6.598
 --- STDOUT ---
 
    • turbo 2.11.17
    • Packages in scope: @repo/admin, @repo/core, @repo/ui, @repo/utils, @repo/web
-   • Running build in 5 packages
+   • Running build, test in 5 packages
    • Remote caching disabled
 
-@repo/core:build: cache miss, executing 76031b9089c93994
+@repo/core:build: cache miss, executing ffa6c3467ed0c5bd
 @repo/core:build: 
 @repo/core:build: > @repo/core@1.0.0 build
 @repo/core:build: > tsc
 @repo/core:build: 
-@repo/utils:build: cache miss, executing 9bff19830275f04e
-@repo/ui:build: cache miss, executing fccd64cfb180d328
-@repo/utils:build: 
-@repo/utils:build: > @repo/utils@1.0.0 build
-@repo/utils:build: > tsc
-@repo/utils:build: 
+@repo/ui:build: cache miss, executing 6ae70a05c47159d5
+@repo/utils:build: cache miss, executing e4e401941bf1423a
 @repo/ui:build: 
 @repo/ui:build: > @repo/ui@1.0.0 build
 @repo/ui:build: > tsc
 @repo/ui:build: 
-@repo/admin:build: cache miss, executing b7174794d39e7e6e
-@repo/web:build: cache miss, executing cf0703e96220eda0
+@repo/utils:build: 
+@repo/utils:build: > @repo/utils@1.0.0 build
+@repo/utils:build: > tsc
+@repo/utils:build: 
+@repo/admin:build: cache miss, executing a9479a857719f96c
+@repo/web:build: cache miss, executing 1ef757768eb3ea13
 @repo/admin:build: 
 @repo/admin:build: > @repo/admin@1.0.0 build
 @repo/admin:build: > tsc
@@ -33,10 +33,40 @@ Duration (s): 5.664
 @repo/web:build: > @repo/web@1.0.0 build
 @repo/web:build: > tsc
 @repo/web:build: 
+@repo/admin:test: cache miss, executing 7053f9742254bc60
+@repo/web:test: cache miss, executing a08619756d7e28e2
+@repo/admin:test: 
+@repo/admin:test: > @repo/admin@1.0.0 test
+@repo/admin:test: > node --test test.mjs
+@repo/admin:test: 
+@repo/web:test: 
+@repo/web:test: > @repo/web@1.0.0 test
+@repo/web:test: > node --test test.mjs
+@repo/web:test: 
+@repo/admin:test: ✔ admin checks @repo/utils (1.0071ms)
+@repo/admin:test: ✔ admin checks @repo/ui (implicit relative import) (0.2079ms)
+@repo/web:test: ✔ web checks FEATURE_FLAG env (1.02ms)
+@repo/web:test: ✔ web checks root config.json (0.4084ms)
+@repo/admin:test: ℹ tests 2
+@repo/admin:test: ℹ suites 0
+@repo/admin:test: ℹ pass 2
+@repo/admin:test: ℹ fail 0
+@repo/admin:test: ℹ cancelled 0
+@repo/admin:test: ℹ skipped 0
+@repo/admin:test: ℹ todo 0
+@repo/admin:test: ℹ duration_ms 186.4037
+@repo/web:test: ℹ tests 2
+@repo/web:test: ℹ suites 0
+@repo/web:test: ℹ pass 2
+@repo/web:test: ℹ fail 0
+@repo/web:test: ℹ cancelled 0
+@repo/web:test: ℹ skipped 0
+@repo/web:test: ℹ todo 0
+@repo/web:test: ℹ duration_ms 111.2967
 
- Tasks:    5 successful, 5 total
-Cached:    0 cached, 5 total
-  Time:    4.028s 
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    5.018s 
 
 
 --- STDERR ---

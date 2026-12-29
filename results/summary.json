@@ -1,34 +1,62 @@
 {
-  "timestamp": "2026-12-29T08:27:37.719Z",
+  "timestamp": "2026-12-29T08:56:51.183Z",
   "nodeVersion": "v24.11.0",
   "platform": "win32",
+  "targetFile": "packages/core/src/index.ts",
   "runsPerScenario": 5,
   "unit": "seconds",
-  "baseline": {
-    "median": 5.566,
-    "min": 5.492,
-    "max": 5.778,
-    "spread": 0.286,
-    "runs": [
-      5.545,
-      5.492,
-      5.566,
-      5.778,
-      5.742
-    ]
+  "timing": {
+    "baseline": {
+      "median": 6.325,
+      "min": 6.202,
+      "max": 6.558,
+      "spread": 0.356,
+      "runs": [
+        6.202,
+        6.558,
+        6.264,
+        6.434,
+        6.325
+      ]
+    },
+    "change": {
+      "median": 6.474,
+      "min": 6.283,
+      "max": 6.598,
+      "spread": 0.315,
+      "runs": [
+        6.598,
+        6.43,
+        6.283,
+        6.474,
+        6.571
+      ]
+    },
+    "improvementPercent": -2.4
   },
-  "change": {
-    "median": 5.817,
-    "min": 5.645,
-    "max": 6.595,
-    "spread": 0.95,
-    "runs": [
-      5.664,
-      5.817,
-      6.595,
-      5.645,
-      5.865
+  "seededBugs": {
+    "total": 3,
+    "baselineSlipped": 0,
+    "changeSlipped": 1,
+    "details": [
+      {
+        "id": "bug-1-control-utils",
+        "description": "Break compute1 in packages/utils (explicit dep of admin)",
+        "baseline": "CAUGHT",
+        "change": "CAUGHT"
+      },
+      {
+        "id": "bug-2-root-config",
+        "description": "Break apiVersion in root config.json (missing globalDependencies)",
+        "baseline": "CAUGHT",
+        "change": "CAUGHT"
+      },
+      {
+        "id": "bug-3-implicit-ui",
+        "description": "Break compute1 in packages/ui (implicit relative import in admin)",
+        "baseline": "CAUGHT",
+        "change": "SLIPPED_THROUGH"
+      }
     ]
-  },
-  "improvementPercent": -4.5
+  }
 }

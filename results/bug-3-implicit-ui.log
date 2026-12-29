@@ -1,0 +1,178 @@
+Bug ID: bug-3-implicit-ui
+Description: Break compute1 in packages/ui (implicit relative import in admin)
+
+=== CHANGE (turbo run build test --filter="...[HEAD]") ===
+Exit Code: 0 -> SLIPPED_THROUGH
+
+   • turbo 2.11.17
+   • Packages in scope: //, @repo/admin, @repo/core, @repo/ui, @repo/utils, @repo/web
+   • Running build, test in 6 packages
+   • Remote caching disabled
+
+@repo/core:build: cache hit, replaying logs 2f928b76d38bc078
+@repo/core:build: 
+@repo/core:build: > @repo/core@1.0.0 build
+@repo/core:build: > tsc
+@repo/core:build: 
+@repo/ui:build: cache miss, executing 974e5d230529af43
+@repo/utils:build: cache hit, replaying logs e9681d11c5e38a87
+@repo/utils:build: 
+@repo/utils:build: > @repo/utils@1.0.0 build
+@repo/utils:build: > tsc
+@repo/utils:build: 
+@repo/admin:build: cache hit, replaying logs f0e6b7ae09c659e7
+@repo/admin:build: 
+@repo/admin:build: > @repo/admin@1.0.0 build
+@repo/admin:build: > tsc
+@repo/admin:build: 
+@repo/admin:test: cache hit, replaying logs 646a86aaa6ceb51b
+@repo/admin:test: 
+@repo/admin:test: > @repo/admin@1.0.0 test
+@repo/admin:test: > node --test test.mjs
+@repo/admin:test: 
+@repo/admin:test: ✔ admin checks @repo/utils (1.1856ms)
+@repo/admin:test: ✔ admin checks @repo/ui (implicit relative import) (0.234ms)
+@repo/admin:test: ℹ tests 2
+@repo/admin:test: ℹ suites 0
+@repo/admin:test: ℹ pass 2
+@repo/admin:test: ℹ fail 0
+@repo/admin:test: ℹ cancelled 0
+@repo/admin:test: ℹ skipped 0
+@repo/admin:test: ℹ todo 0
+@repo/admin:test: ℹ duration_ms 178.685
+@repo/ui:build: 
+@repo/ui:build: > @repo/ui@1.0.0 build
+@repo/ui:build: > tsc
+@repo/ui:build: 
+@repo/web:build: cache miss, executing 048f3e404853d4a3
+@repo/web:build: 
+@repo/web:build: > @repo/web@1.0.0 build
+@repo/web:build: > tsc
+@repo/web:build: 
+@repo/web:test: cache miss, executing 54c4fec650fa988d
+@repo/web:test: 
+@repo/web:test: > @repo/web@1.0.0 test
+@repo/web:test: > node --test test.mjs
+@repo/web:test: 
+@repo/web:test: ✔ web checks FEATURE_FLAG env (0.996ms)
+@repo/web:test: ✔ web checks root config.json (0.379ms)
+@repo/web:test: ℹ tests 2
+@repo/web:test: ℹ suites 0
+@repo/web:test: ℹ pass 2
+@repo/web:test: ℹ fail 0
+@repo/web:test: ℹ cancelled 0
+@repo/web:test: ℹ skipped 0
+@repo/web:test: ℹ todo 0
+@repo/web:test: ℹ duration_ms 87.5076
+
+ Tasks:    7 successful, 7 total
+Cached:    4 cached, 7 total
+  Time:    3.253s 
+
+
+
+
+=== BASELINE (turbo run build test --force) ===
+Exit Code: 1 -> CAUGHT
+
+   • turbo 2.11.17
+   • Packages in scope: @repo/admin, @repo/core, @repo/ui, @repo/utils, @repo/web
+   • Running build, test in 5 packages
+   • Remote caching disabled
+
+@repo/core:build: cache bypass, force executing 2f928b76d38bc078
+@repo/core:build: 
+@repo/core:build: > @repo/core@1.0.0 build
+@repo/core:build: > tsc
+@repo/core:build: 
+@repo/utils:build: cache bypass, force executing e9681d11c5e38a87
+@repo/ui:build: cache bypass, force executing 974e5d230529af43
+@repo/utils:build: 
+@repo/utils:build: > @repo/utils@1.0.0 build
+@repo/utils:build: > tsc
+@repo/utils:build: 
+@repo/ui:build: 
+@repo/ui:build: > @repo/ui@1.0.0 build
+@repo/ui:build: > tsc
+@repo/ui:build: 
+@repo/admin:build: cache bypass, force executing f0e6b7ae09c659e7
+@repo/web:build: cache bypass, force executing 048f3e404853d4a3
+@repo/admin:build: 
+@repo/admin:build: > @repo/admin@1.0.0 build
+@repo/admin:build: > tsc
+@repo/admin:build: 
+@repo/web:build: 
+@repo/web:build: > @repo/web@1.0.0 build
+@repo/web:build: > tsc
+@repo/web:build: 
+@repo/admin:test: cache bypass, force executing 646a86aaa6ceb51b
+@repo/web:test: cache bypass, force executing 54c4fec650fa988d
+@repo/admin:test: 
+@repo/admin:test: > @repo/admin@1.0.0 test
+@repo/admin:test: > node --test test.mjs
+@repo/admin:test: 
+@repo/web:test: 
+@repo/web:test: > @repo/web@1.0.0 test
+@repo/web:test: > node --test test.mjs
+@repo/web:test: 
+@repo/admin:test: ✔ admin checks @repo/utils (1.136ms)
+@repo/admin:test: ✖ admin checks @repo/ui (implicit relative import) (1.2835ms)
+@repo/admin:test: ℹ tests 2
+@repo/admin:test: ℹ suites 0
+@repo/admin:test: ℹ pass 1
+@repo/admin:test: ℹ fail 1
+@repo/admin:test: ℹ cancelled 0
+@repo/admin:test: ℹ skipped 0
+@repo/admin:test: ℹ todo 0
+@repo/admin:test: ℹ duration_ms 175.4405
+@repo/admin:test: 
+@repo/admin:test: ✖ failing tests:
+@repo/admin:test: 
+@repo/admin:test: test at test.mjs:11:1
+@repo/admin:test: ✖ admin checks @repo/ui (implicit relative import) (1.2835ms)
+@repo/admin:test:   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+@repo/admin:test:   + actual - expected
+@repo/admin:test:   
+@repo/admin:test:   + 'BROKEN_UI'
+@repo/admin:test:   - '2-ui-b'
+@repo/admin:test:   
+@repo/admin:test:       at TestContext.<anonymous> (file:///D:/N4_HK1_AWAD/seminar/turborepo-demo/apps/admin/test.mjs:13:10)
+@repo/admin:test:       at Test.runInAsyncScope (node:async_hooks:214:14)
+@repo/admin:test:       at Test.run (node:internal/test_runner/test:1106:25)
+@repo/admin:test:       at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+@repo/admin:test:       at Test.postRun (node:internal/test_runner/test:1235:19)
+@repo/admin:test:       at Test.run (node:internal/test_runner/test:1163:12)
+@repo/admin:test:       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+@repo/admin:test:     generatedMessage: true,
+@repo/admin:test:     code: 'ERR_ASSERTION',
+@repo/admin:test:     actual: 'BROKEN_UI',
+@repo/admin:test:     expected: '2-ui-b',
+@repo/admin:test:     operator: 'strictEqual',
+@repo/admin:test:     diff: 'simple'
+@repo/admin:test:   }
+@repo/web:test: ✔ web checks FEATURE_FLAG env (1.1475ms)
+@repo/web:test: ✔ web checks root config.json (0.4437ms)
+@repo/admin:test: npm error Lifecycle script `test` failed with error:
+@repo/admin:test: npm error code 1
+@repo/admin:test: npm error path D:\N4_HK1_AWAD\seminar\turborepo-demo\apps\admin
+@repo/admin:test: npm error workspace @repo/admin@1.0.0
+@repo/admin:test: npm error location D:\N4_HK1_AWAD\seminar\turborepo-demo\apps\admin
+@repo/admin:test: npm error command failed
+@repo/admin:test: npm error command C:\WINDOWS\system32\cmd.exe /d /s /c node --test test.mjs
+@repo/web:test: ℹ tests 2
+@repo/web:test: ℹ suites 0
+@repo/web:test: ℹ pass 2
+@repo/web:test: ℹ fail 0
+@repo/web:test: ℹ cancelled 0
+@repo/web:test: ℹ skipped 0
+@repo/web:test: ℹ todo 0
+@repo/web:test: ℹ duration_ms 114.9482
+
+ Tasks:    5 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    4.885s 
+Failed:    @repo/admin#test
+
+
+@repo/admin#test:  ERROR  command (D:\N4_HK1_AWAD\seminar\turborepo-demo\apps\admin) C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js run test exited (1)
+ ERROR  run failed: command  exited (1)
