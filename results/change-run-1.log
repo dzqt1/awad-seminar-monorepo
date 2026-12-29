@@ -1,6 +1,6 @@
 Scenario: Change (1 file edited in packages/utils + turbo run build with cache)
 Run: 1
-Duration (s): 4.431
+Duration (s): 3.816
 --- STDOUT ---
 
    • turbo 2.11.17
@@ -13,13 +13,13 @@ Duration (s): 4.431
 @repo/core:build: > @repo/core@1.0.0 build
 @repo/core:build: > tsc
 @repo/core:build: 
-@repo/ui:build: cache miss, executing 35ed56054f2270c2
-@repo/utils:build: cache hit, replaying logs 3e2f6ebb4a86c251
+@repo/ui:build: cache miss, executing 1cfeb8cac8b2522f
+@repo/utils:build: cache hit, replaying logs 89fe2c6a813f1465
 @repo/utils:build: 
 @repo/utils:build: > @repo/utils@1.0.0 build
 @repo/utils:build: > tsc
 @repo/utils:build: 
-@repo/admin:build: cache hit, replaying logs d24b29f83d337440
+@repo/admin:build: cache hit, replaying logs 21e7421c8fa52f5e
 @repo/admin:build: 
 @repo/admin:build: > @repo/admin@1.0.0 build
 @repo/admin:build: > tsc
@@ -28,7 +28,7 @@ Duration (s): 4.431
 @repo/ui:build: > @repo/ui@1.0.0 build
 @repo/ui:build: > tsc
 @repo/ui:build: 
-@repo/web:build: cache miss, executing c941389d00144e21
+@repo/web:build: cache miss, executing a544901aadcd536c
 @repo/web:build: 
 @repo/web:build: > @repo/web@1.0.0 build
 @repo/web:build: > tsc
@@ -36,7 +36,7 @@ Duration (s): 4.431
 
  Tasks:    5 successful, 5 total
 Cached:    3 cached, 5 total
-  Time:    2.551s 
+  Time:    2.354s 
 
 
 --- STDERR ---
