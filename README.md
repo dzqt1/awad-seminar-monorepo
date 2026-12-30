@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- Node.js >= 20.x
-- npm >= 10.x
+- Node.js >= 20.x[^5]
+- npm >= 10.x[^6]
 
 ## Steps to Reproduce
 
