@@ -2,7 +2,7 @@
 
 # Question:
 
-In a 5-workspace TypeScript monorepo, how much does enabling Turborepo's build cache and affected-package filtering (`--filter`) reduce total build and test execution time (**seconds**, median and spread over 5 runs) compared to running full, uncached builds and tests (`--force`), and how many **seeded bugs (out of 4)** slip through under the default configuration?
+In a 5-workspace TypeScript monorepo, how much does enabling Turborepo's build cache and affected-package filtering (`--filter`) reduce total build and test execution time (**seconds**, median and spread over 5 runs) compared to running full, uncached builds and tests (`--force`), and how many **seeded bugs (out of 3)** slip through under the default configuration?
 
 # Setup & What held fixed:
 
@@ -10,7 +10,7 @@ To isolate the effect of Turborepo's caching and affected filtering, the followi
 * **Hardware & environment:** Same local machine (CPU, RAM, OS) for `npm run measure`, and the same `ubuntu-latest` runner tier for parallel GitHub Actions jobs.
 * **Toolchain versions:** Identical Node.js, npm, TypeScript, and Turborepo versions locked via `package.json` and `package-lock.json`.
 * **Codebase & workload:** The exact same 5-workspace repository (50 generated TypeScript modules per workspace, identical `tsconfig.json` and `node --test` suites).
-* **Simulated changes & seeded bugs:** Identical single-file edits for timing runs and the exact same 4 seeded bug scenarios (control bug in `@repo/utils`, root `config.json`, implicit relative import from `@repo/ui`, and `FEATURE_FLAG` environment variable).
+* **Simulated changes & seeded bugs:** Identical single-file edits for timing runs and the exact same 3 seeded bug scenarios (control bug in `@repo/utils`, root `config.json`, implicit relative import from `@repo/ui`, and `FEATURE_FLAG` environment variable).
 * **Measurement protocol:** 5 repeated runs per scenario, reporting the median and spread (min–max) from raw logs saved under `results/`.
 
 # Baseline vs. Change
@@ -22,7 +22,7 @@ Both configurations use the same task runner (`turbo`) to execute `build` and `t
 | **Local command** (`npm run measure`) | `npx turbo run build test --force` | `npx turbo run build test` (after cache warm-up) |
 | **CI command** (GitHub Actions PR) | `npx turbo run build test --force` | `npx turbo run build test --filter="...[origin/main]"` (with `.turbo/cache` restored) |
 | **Execution scope** | Rebuilds and retests all 5 workspaces on every run | Reuses cached outputs for unchanged workspaces and runs only affected workspaces |
-| **Primary metrics** | Total execution time (seconds, median & spread over 5 runs); seeded bugs slipped through (out of 4) | Total execution time (seconds, median & spread over 5 runs); seeded bugs slipped through (out of 4) |
+| **Primary metrics** | Total execution time (seconds, median & spread over 5 runs); seeded bugs slipped through (out of 3) | Total execution time (seconds, median & spread over 5 runs); seeded bugs slipped through (out of 3) |
 
 # Result:
 
@@ -39,6 +39,7 @@ The following results are measured by changing `packages/ui/scr/index.ts`
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 14 | 19 | 5 |
 | Change | 14 | 12 | 17 | 5 |
+*Relevant PR:* https://github.com/dzqt1/awad-seminar-monorepo/pull/2
 
 **Seeded bug testing:**
 | (index) | Bug count | Caught | Slipped through |
@@ -52,9 +53,12 @@ The following results are measured by changing `packages/ui/scr/index.ts`
 
 * **Execution time:** When editing a non-root package (`apps/ui`), enabling Turborepo's build cache and affected filtering reduced median execution time from **6.276 s** (spread: **0.429 s**) to **4.593 s** (spread: **0.491 s**), a **26.8%%** reduction, with **3/5** workspaces served from cache (test task cache excluded). Conversely, editing the root package (`packages/core`) invalidated the entire dependency graph (**0/5** cached), yielding **6.474 s**—slightly slower than the baseline due to hashing and cache-write overhead (the results of this run are in `test/core-change-measure` branch).
 * **Seeded bugs that slipped through:** The uncached baseline caught all **3/3** seeded bugs (**0** slipped through). Under Turborepo's default configuration, **2/3** bugs slipped through (CI reported green):
-  * **Bug 1 (Control — `@repo/utils`):** Caught, because `@repo/admin` explicitly declares `@repo/utils` in `package.json`.
-  * **Bug 2 (Root `config.json`):** Slipped through, because `config.json` sits outside all workspaces and was omitted from `globalDependencies` in `turbo.json`.
-  * **Bug 3 (Implicit relative import from `@repo/ui`):** Slipped through, because `@repo/admin` imported `../../packages/ui/dist/index.js` without declaring `@repo/ui` in `package.json`, hiding the edge from `--filter`.
+  * **Bug 1 (Control — `@repo/utils`):** Caught, because `@repo/admin` explicitly declares `@repo/utils` in `package.json`.<br>
+  *Relevant PR:* https://github.com/dzqt1/awad-seminar-monorepo/pull/5
+  * **Bug 2 (Root `config.json`):** Slipped through, because `config.json` sits outside all workspaces and was omitted from `globalDependencies` in `turbo.json`.<br>
+  *Relevant PR:* https://github.com/dzqt1/awad-seminar-monorepo/pull/6
+  * **Bug 3 (Implicit relative import from `@repo/ui`):** Slipped through, because `@repo/admin` imported `../../packages/ui/dist/index.js` without declaring `@repo/ui` in `package.json`, hiding the edge from `--filter`.<br>
+  *Relevant PR:* https://github.com/dzqt1/awad-seminar-monorepo/pull/9
 
 ### Costs & Trade-offs
 
